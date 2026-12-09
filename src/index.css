@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0E14;
+    color: #F1F5F9;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes line-flash {
+  0% {
+    background-color: rgba(255, 255, 255, 0.92);
+    transform: scaleY(1);
+  }
+  50% {
+    background-color: rgba(125, 211, 252, 0.85);
+    transform: scaleY(0.92);
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0);
+    transform: scaleY(0.2);
+  }
+}
+
+.animate-line-flash {
+  animation: line-flash 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float-callout {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+}
+
+.animate-float-callout {
+  animation: float-callout 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-line-flash,
+  .animate-float-callout {
+    animation: none;
+  }
+}
